@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Academia.csproj" />
+  <Project Path="instalador/instalador_AcadeimaSaoJose/instalador_AcadeimaSaoJose.vdproj" Type="Installer">
+    <Build />
+  </Project>
+</Solution>

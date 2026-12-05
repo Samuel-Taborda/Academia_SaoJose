@@ -1,0 +1,16 @@
+SELECT 
+    tbt.N_idHorario as 'ID Turma',
+    tbt.T_dscTurma as 'Desc. Turma',
+    tbt.N_maxAluno as 'Máx. Alunos',
+    tbh.T_dscHorario as 'Horario',
+    tbp.N_idProfessor as 'Professor',
+    CASE
+        WHEN tbt.T_status = 'A' THEN 'Ativa'
+        WHEN tbt.T_status = 'B' THEN 'Bloqueada'
+        WHEN tbt.T_status = 'c' THEN 'Cancelada'
+    END as 'Status'
+    
+from    tb_turmas as tbt
+inner join
+    tb_horarios as tbh on tbh.N_idHorario = tbt.N_idHorario, 
+    tb_professores as tbp on tbp.N_idProfessor = tbt.N_idProfessor
